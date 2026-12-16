@@ -61,10 +61,8 @@ export default function App() {
     if (!ethereum) return;
     const reconnect = () => setChoice((c) => ({ ...c }));
     ethereum.on('accountsChanged', reconnect);
-    ethereum.on('chainChanged', reconnect);
     return () => {
       ethereum.removeListener('accountsChanged', reconnect);
-      ethereum.removeListener('chainChanged', reconnect);
     };
   }, [wallet]);
 
