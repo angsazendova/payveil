@@ -8,7 +8,11 @@ export function formatUsdt(value: bigint) {
 }
 
 export function parseUsdt(input: string): bigint {
-  const clean = input.replace(/[,\s]/g, '');
+  const trimmed = input.trim();
+  if (trimmed.includes(',') && !/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(trimmed)) {
+    throw new Error('Use "." for decimals and "," only to group thousands');
+  }
+  const clean = trimmed.replace(/,/g, '');
   if (!/^\d+(\.\d{0,6})?$/.test(clean)) throw new Error('Enter a positive amount with up to 6 decimals');
   const v = parseUnits(clean, USDT_DECIMALS);
   if (v <= 0n) throw new Error('Amount must be greater than zero');
