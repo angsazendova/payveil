@@ -37,9 +37,13 @@ export default function App() {
     void fundDemoWalletsLocally().catch((e) => setError(errorMessage(e)));
   }, []);
 
+  const pick = (next: WalletChoice) => {
+    setError(null);
+    setChoice(next);
+  };
+
   useEffect(() => {
     let cancelled = false;
-    setError(null);
     connect(choice)
       .then((w) => !cancelled && setWallet(w))
       .catch((e) => {
@@ -85,14 +89,14 @@ export default function App() {
                 <button
                   key={role}
                   className={choice.kind === 'demo' && choice.role === role ? 'active' : ''}
-                  onClick={() => setChoice({ kind: 'demo', role })}
+                  onClick={() => pick({ kind: 'demo', role })}
                   data-testid={`wallet-${role}`}
                   title={demos[role]}
                 >
                   {role}
                 </button>
               ))}
-              <button className={choice.kind === 'injected' ? 'active' : ''} onClick={() => setChoice({ kind: 'injected' })} data-testid="wallet-injected">
+              <button className={choice.kind === 'injected' ? 'active' : ''} onClick={() => pick({ kind: 'injected' })} data-testid="wallet-injected">
                 Browser wallet
               </button>
             </div>
@@ -106,7 +110,7 @@ export default function App() {
         {wallet && zamaConfig ? (
           <ZamaProvider key={wallet.address} config={zamaConfig}>
             <AppProvider wallet={wallet}>
-              <Main demos={demos} />
+              <Main key={wallet.address} demos={demos} />
             </AppProvider>
           </ZamaProvider>
         ) : (
@@ -124,7 +128,6 @@ function Main({ demos }: { demos: Record<DemoRole, `0x${string}`> }) {
   const { wallet, txs } = useApp();
   const defaultTab: Tab = wallet.choice.kind === 'demo' ? wallet.choice.role : 'Employer';
   const [tab, setTab] = useState<Tab>(defaultTab);
-  useEffect(() => setTab(defaultTab), [defaultTab]);
 
   const gas = useQuery({
     queryKey: ['gas', wallet.address],
@@ -141,7 +144,15 @@ function Main({ demos }: { demos: Record<DemoRole, `0x${string}`> }) {
         </span>
         <span className={gas.data === 0n ? 'warn' : 'muted'} data-testid="gas-balance">
           {gas.data === undefined ? '…' : `${Number(formatEther(gas.data)).toFixed(4)} ${network.chain.nativeCurrency.symbol}`}
-          {gas.data === 0n && !network.isLocal && ' — fund this address with testnet BNB to transact'}
+          {gas.data === 0n && !network.isLocal && (
+            <>
+              {' — '}
+              <a href="https://www.bnbchain.org/en/testnet-faucet" target="_blank" rel="noreferrer">
+                get free testnet BNB
+              </a>{' '}
+              for this address to transact
+            </>
+          )}
         </span>
       </div>
       <nav className="tabs">
