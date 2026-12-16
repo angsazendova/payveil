@@ -1,15 +1,15 @@
 {
   "chainId": 31337,
   "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
-  "deployedAt": "2026-12-16T05:42:14.608Z",
+  "deployedAt": "2026-12-16T06:31:35.848Z",
   "contracts": {
-    "MockUSDT": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
-    "ConfidentialUSDT": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
-    "PayVeilPayroll": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    "MockUSDT": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "ConfidentialUSDT": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+    "PayVeilPayroll": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707"
   },
   "transactions": {
-    "MockUSDT": "0x152022332605816c644cc0cae47e4d4116cca0b4d59d7a6f91da6c53fd14dc4b",
-    "ConfidentialUSDT": "0x9d042ca5fd95957a6b3979324537d1112868539a056eed16966cc4d543cfa2c6",
-    "PayVeilPayroll": "0x031f3736c31b56e8b0164837d482a2d778f70b78cb97a3fa6347912eea728010"
+    "MockUSDT": "0x48cb21e07ac489060e30410ff56e5a26f960d853fe0378284f90a9b884b60b7a",
+    "ConfidentialUSDT": "0x7a11d226a66082137c525b0e11d7da3df52f9047f0aeafa93e6f7722f4964cf2",
+    "PayVeilPayroll": "0xb6a0466b7433bcb55c0a842ec9205951a31ef9937034951a4d37f2d3df8644f2"
   }
 }

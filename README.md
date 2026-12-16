@@ -52,11 +52,11 @@ web/         Vite + React 19 + @zama-fhe/react-sdk + viem
 
 ## Deployed contracts (BSC testnet, chain 97)
 
-| Contract | Address |
-| --- | --- |
-| MockUSDT | _pending deployment_ |
-| ConfidentialUSDT (cUSDT) | _pending deployment_ |
-| PayVeilPayroll | _pending deployment_ |
+| Contract | Address | Deploy tx |
+| --- | --- | --- |
+| MockUSDT | [`0x6aF7b2F9361a03485E51Af817dEbC061baBd4B96`](https://testnet.bscscan.com/address/0x6aF7b2F9361a03485E51Af817dEbC061baBd4B96) | [tx](https://testnet.bscscan.com/tx/0xfcdc424f061004d60875cfc6173088091fef870e5f7877aa1a03dde4cb6c0847) |
+| ConfidentialUSDT (cUSDT) | [`0xc9c0b73ADdDD5D81707D52BD05896E4042ff4C70`](https://testnet.bscscan.com/address/0xc9c0b73ADdDD5D81707D52BD05896E4042ff4C70) | [tx](https://testnet.bscscan.com/tx/0xf09b975a690d161fd72f157799f331081dd66fbcfa8f7656620fd12fb76a001a) |
+| PayVeilPayroll | [`0x4b1641D7acC0937c604A7aEB3A9F722F006803f3`](https://testnet.bscscan.com/address/0x4b1641D7acC0937c604A7aEB3A9F722F006803f3) | [tx](https://testnet.bscscan.com/tx/0x8228943f9e5b2f952fed1a6f843f17d015c8d88485764c9451b3e56e5f23b11f) |
 
 The contracts use Zama's FHEVM deployment on BSC testnet through `ZamaBscConfig` from `@fhevm/solidity`. Addresses are listed in the [protocol registry](https://github.com/zama-ai/protocol-registry).
 

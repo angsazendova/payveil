@@ -5,11 +5,11 @@
 **One-liner:** Confidential payroll on BNB Chain. Salaries, payslips and balances stay encrypted with Zama FHEVM. Employees, auditors and lenders each see only what they are allowed to.
 
 **Links**
-- Code: _repo URL_
-- Live app: _app URL_
+- Code: https://github.com/angsazendova/payveil
+- Live app: https://angsazendova.github.io/payveil/
 - Demo video: _video URL_
 - X post: _post URL (posted from the owner's account)_
-- Contracts (BSC testnet): MockUSDT _addr_, ConfidentialUSDT _addr_, PayVeilPayroll _addr_
+- Contracts (BSC testnet): MockUSDT `0x6aF7b2F9361a03485E51Af817dEbC061baBd4B96`, ConfidentialUSDT `0xc9c0b73ADdDD5D81707D52BD05896E4042ff4C70`, PayVeilPayroll `0x4b1641D7acC0937c604A7aEB3A9F722F006803f3`
 
 ## Problem
 Onchain payroll is fast and programmable, but every salary is public. Companies won't put compensation on a public ledger, and employees can't prove their income to a landlord or lender without handing over their whole payslip history.
@@ -43,5 +43,5 @@ PayVeil runs payroll in cUSDT, an ERC-7984 confidential token, on BSC testnet. T
 > 🧾 auditors see totals, not individuals
 > ✅ prove "I earn ≥ X" without revealing X
 >
-> Live on BSC testnet → _app URL_
+> Live on BSC testnet → https://angsazendova.github.io/payveil/
 > #BNBPrivacyHackathon

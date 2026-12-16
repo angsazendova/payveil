@@ -28,7 +28,7 @@ export type NetworkConfig = {
   isLocal: boolean;
 };
 
-const BSC_RPC = import.meta.env.VITE_BSC_TESTNET_RPC_URL ?? 'https://bsc-testnet-rpc.publicnode.com';
+const BSC_RPC = import.meta.env.VITE_BSC_TESTNET_RPC_URL ?? 'https://data-seed-prebsc-1-s1.bnbchain.org:8545';
 
 function build(name: NetworkName): NetworkConfig {
   if (name === 'local') {
