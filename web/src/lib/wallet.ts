@@ -88,6 +88,8 @@ export async function connect(choice: WalletChoice): Promise<ConnectedWallet> {
       ],
     });
   }
+  const current = (await ethereum.request({ method: 'eth_chainId' })) as string;
+  if (Number(current) !== network.chain.id) throw new Error(`Switch your wallet to ${network.chain.name} and connect again.`);
   const walletClient = createWalletClient({ account: address, chain: network.chain, transport: custom(ethereum) });
   return { choice, address, walletClient, ethereum };
 }
