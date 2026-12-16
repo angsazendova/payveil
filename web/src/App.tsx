@@ -56,6 +56,18 @@ export default function App() {
     };
   }, [choice]);
 
+  useEffect(() => {
+    const ethereum = wallet?.ethereum;
+    if (!ethereum) return;
+    const reconnect = () => setChoice((c) => ({ ...c }));
+    ethereum.on('accountsChanged', reconnect);
+    ethereum.on('chainChanged', reconnect);
+    return () => {
+      ethereum.removeListener('accountsChanged', reconnect);
+      ethereum.removeListener('chainChanged', reconnect);
+    };
+  }, [wallet]);
+
   const zamaConfig = useMemo(() => {
     if (!wallet) return null;
     return createConfig({
