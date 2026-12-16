@@ -7,7 +7,7 @@
 **Links**
 - Code: https://github.com/angsazendova/payveil
 - Live app: https://angsazendova.github.io/payveil/
-- Demo video: _video URL_
+- Demo video: https://github.com/angsazendova/payveil/releases/download/v0.1.0/payveil-demo.mp4
 - X post: _post URL (posted from the owner's account)_
 - Contracts (BSC testnet): MockUSDT `0x6aF7b2F9361a03485E51Af817dEbC061baBd4B96`, ConfidentialUSDT `0xc9c0b73ADdDD5D81707D52BD05896E4042ff4C70`, PayVeilPayroll `0x4b1641D7acC0937c604A7aEB3A9F722F006803f3`
 
@@ -44,4 +44,5 @@ PayVeil runs payroll in cUSDT, an ERC-7984 confidential token, on BSC testnet. T
 > ✅ prove "I earn ≥ X" without revealing X
 >
 > Live on BSC testnet → https://angsazendova.github.io/payveil/
+> Code → https://github.com/angsazendova/payveil
 > #BNBPrivacyHackathon
