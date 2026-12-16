@@ -34,6 +34,7 @@ const deployment = {
   contracts: { MockUSDT: usdt.address, ConfidentialUSDT: cusdt.address, PayVeilPayroll: payroll.address },
   transactions: txs,
 };
+mkdirSync(join(root, 'deployments'), { recursive: true });
 writeFileSync(join(root, 'deployments', `${chainId}.json`), JSON.stringify(deployment, null, 2) + '\n');
 
 mkdirSync(join(webContracts, 'deployments'), { recursive: true });
